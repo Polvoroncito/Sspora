@@ -1,0 +1,38 @@
+SSPORA · SITIO WEB (guía rápida para editarlo a mano)
+=====================================================
+
+ARCHIVOS
+  index.html       Página de inicio
+  piezas.html      Catálogo de piezas disponibles (con filtros por nicho)
+  ssporinos.html   Página de los Ssporinos
+  css/estilos.css  Colores, tamaños y estilos de TODO el sitio
+  js/principal.js  WhatsApp, menú de celular y filtros
+  img/             Logo, foto del creador, dibujos y confeti
+
+CÓMO ENCONTRAR ALGO
+  Cada bloque de código tiene un comentario que empieza con "#"
+  (ej. "# 3. EXPLORA TU NICHO"). Usa Ctrl+F y busca "# 3." o el nombre.
+  - En HTML los comentarios van entre  <!--  y  -->
+  - En CSS y JS van entre  /*  y  */  o después de  //
+  (HTML, CSS y JS no usan "#" como comentario, por eso lo pusimos dentro del texto.)
+
+LO QUE MÁS VAS A CAMBIAR
+  1) Número de WhatsApp ........ js/principal.js, bloque "# 1. CONFIGURACIÓN" (una sola vez)
+  2) Fotos de piezas ........... en el HTML, cambia  <div class="ph">[FOTO...]</div>
+                                 por  <img class="foto" src="img/mi-foto.jpg" alt="descripción">
+  3) Nombre, material y precio . texto entre corchetes [ ] en cada pieza
+  4) Nicho de una pieza ........ atributo data-nicho="memes" (puede llevar varios: "memes originales")
+  5) Agregar una pieza ......... copia un bloque <article> completo de piezas.html y pégalo en la rejilla
+  6) Colores ................... css/estilos.css, bloque "# 1. COLORES Y MEDIDAS"
+  7) Instagram ................. en el pie de página de cada HTML, cambia el "#" del enlace
+
+FILTROS
+  Los botones de filtro (data-filtro) deben coincidir con el data-nicho de las piezas.
+  La página de inicio abre el catálogo ya filtrado con  piezas.html?nicho=videojuegos
+  (nichos: caricaturas, videojuegos, memes, cultura-pop, originales).
+  Si cambias el nombre del archivo del catálogo (piezas.html) o lo publicas en otra
+  dirección, cambia ese enlace en index.html (bloque "# 3. EXPLORA TU NICHO") y en los menús.
+
+PROBARLO EN TU COMPUTADORA
+  Abre index.html con doble clic. Todo funciona sin internet, excepto las tipografías
+  (se descargan de Google Fonts).

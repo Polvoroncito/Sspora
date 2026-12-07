@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piezas disponibles · Sspora</title>
+  <!-- Tipografías: Bagel Fat One (títulos), Nunito (texto), Barlow Condensed (etiquetas) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Barlow+Condensed:ital,wght@1,600&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<!-- # BARRA DE ANUNCIO: el mensaje de arriba de todo -->
+<div class="barra-anuncio">ESTRENAMOS NUEVA IMAGEN - ¡Haz tu pedido vía WhatsApp!</div>
+
+<!-- # ENCABEZADO Y MENÚ (en celular el menú se abre con el botón de hamburguesa) -->
+<header class="encabezado">
+  <div class="contenedor encabezado__interior">
+    <a class="logo" href="index.html" aria-label="Ir al inicio"><img src="img/logo.png" alt="Logo de Sspora craft shop"></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="ssporinos.html">Ssporinos</a>
+      <a href="piezas.html" aria-current="page">Piezas disponibles</a>
+      <a href="index.html#historia">Nuestra historia</a>
+      <a href="#" data-whatsapp>WhatsApp</a>
+    </nav>
+    <button class="icono" type="button" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="icono" type="button" aria-label="Carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 7h14l-1 13H6zM9 7a3 3 0 016 0"/></svg></button>
+    <button class="icono boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<!-- # 1. ENCABEZADO DE LA PÁGINA -->
+<section class="seccion seccion--sin-borde fondo-rayas" style="padding-block:clamp(28px,5vw,64px)">
+  <span class="estrella estrella--limon" style="right:clamp(8px,4vw,60px);top:12px;width:clamp(36px,4.5vw,60px);aspect-ratio:1;z-index:1" aria-hidden="true"></span>
+  <span class="rayo" style="left:clamp(6px,2vw,24px);bottom:12px;width:clamp(24px,2.6vw,36px);aspect-ratio:2/3;z-index:1" aria-hidden="true"></span>
+  <div class="contenedor">
+    <div class="tarjeta fila fila--entre" style="box-shadow:8px 8px 0 var(--marino);padding:clamp(22px,4vw,44px);gap:24px">
+      <div class="apila" style="flex:1 1 320px;gap:8px">
+        <span class="etiqueta">Inicio · Showroom</span>
+        <h1>Piezas disponibles</h1>
+        <p style="font-size:1.1em">Estas son las piezas que tenemos por ahora. ¿Te gustó alguna? Escríbenos por WhatsApp y te contamos cómo apartarla.</p>
+      </div>
+      <a class="boton boton--verde boton--grande" style="flex:0 1 320px;width:100%" href="#" data-whatsapp>Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- # 2. CATÁLOGO CON FILTROS -->
+<section class="seccion seccion--sin-borde" id="catalogo">
+  <div class="contenedor">
+    <span class="etiqueta">Showroom</span>
+    <div class="fila fila--entre" style="margin:4px 0 20px">
+      <h2>Elige la que más te guste</h2>
+      <p class="pastilla" id="contador" aria-live="polite" style="font-size:15px">9 piezas</p>
+    </div>
+
+    <!-- Filtros: data-filtro debe coincidir con data-nicho de las piezas. "todas" muestra todo. -->
+    <div class="fila" style="gap:10px;margin-bottom:clamp(24px,3vw,36px)" role="group" aria-label="Filtrar por nicho">
+        <button class="chip" type="button" data-filtro="todas" aria-pressed="false">Todas</button>
+        <button class="chip" type="button" data-filtro="caricaturas" aria-pressed="false">Caricaturas</button>
+        <button class="chip" type="button" data-filtro="videojuegos" aria-pressed="false">Videojuegos</button>
+        <button class="chip" type="button" data-filtro="memes" aria-pressed="false">Memes</button>
+        <button class="chip" type="button" data-filtro="cultura-pop" aria-pressed="false">Cultura Pop</button>
+        <button class="chip" type="button" data-filtro="originales" aria-pressed="false">Originales</button>
+    </div>
+
+    <!-- Piezas: hay 9. Para agregar una, copia un bloque <article> completo y pégalo dentro de esta rejilla. -->
+    <div class="rejilla rejilla-piezas">
+      <!-- Pieza 1: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--a" data-nicho="caricaturas">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Caricaturas</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+      <!-- Pieza 2: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--b" data-nicho="videojuegos">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Videojuegos</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+      <!-- Pieza 3: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--a" data-nicho="memes">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Memes</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+      <!-- Pieza 4: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--b" data-nicho="cultura-pop">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Cultura Pop</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+      <!-- Pieza 5: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--a" data-nicho="originales">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Originales</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+      <!-- Pieza 6: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--b" data-nicho="caricaturas">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Caricaturas</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+      <!-- Pieza 7: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--a" data-nicho="videojuegos">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Videojuegos</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+      <!-- Pieza 8: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--b" data-nicho="originales">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Originales</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+      <!-- Pieza 9: cambia data-nicho (puede llevar varios, separados por espacio: "memes originales") -->
+      <article class="tarjeta tarjeta--a" data-nicho="cultura-pop">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO DE LA PIEZA]</div><span class="pastilla pieza__estado">Disponible</span></div>
+        <div class="pieza__datos">
+          <span class="etiqueta">Cultura Pop</span>
+          <h3>[NOMBRE DE LA PIEZA]</h3>
+          <span>[MATERIAL] · [MEDIDAS]</span>
+          <span class="pieza__precio">[PRECIO]</span>
+          <a class="boton boton--ancho" href="#" data-whatsapp>Lo quiero</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Mensaje cuando un filtro no tiene piezas -->
+    <div class="tarjeta aviso" id="sin-resultados" hidden style="margin-top:24px">
+      <span class="estrella" aria-hidden="true"></span>
+      <p>Por ahora no hay piezas en este nicho. <a href="#" data-whatsapp data-mensaje="¡Hola! Quiero cotizar una pieza de un nicho que no vi disponible." style="text-decoration:underline">Cuéntanos tu idea por WhatsApp</a>.</p>
+    </div>
+
+    <div class="tarjeta aviso" style="margin-top:clamp(32px,4vw,48px)">
+      <span class="estrella" aria-hidden="true"></span>
+      <p>Apartas tu pieza con el 50% del total. Para pedirla, escríbenos por WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- # LLAMADO A LA ACCIÓN (fondo de confeti) -->
+<section class="seccion fondo-confeti">
+  <span class="estrella estrella--rosa" style="left:clamp(8px,5vw,70px);top:24px;width:clamp(28px,3vw,44px);aspect-ratio:1" aria-hidden="true"></span>
+  <span class="estrella" style="right:clamp(8px,6vw,90px);bottom:24px;width:clamp(26px,2.6vw,36px);aspect-ratio:1" aria-hidden="true"></span>
+  <div class="contenedor">
+    <div class="tarjeta cta__tarjeta">
+      <div><span class="etiqueta">¿Te gustó alguna?</span><h2>Pídela por WhatsApp</h2><p>Cuéntanos cuál quieres y te decimos cómo apartarla.</p></div>
+      <a class="boton boton--grande" href="#" data-whatsapp>Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- # PIE DE PÁGINA -->
+<footer class="pie">
+  <div class="contenedor pie__rejilla">
+    <div><a class="logo" href="index.html" aria-label="Ir al inicio"><img src="img/logo-blanco.png" alt="Logo de Sspora craft shop"></a></div>
+    <div>
+      <span class="etiqueta">Tienda</span>
+      <a href="ssporinos.html">Ssporinos</a>
+      <a href="piezas.html">Piezas disponibles</a>
+      <a href="index.html#historia">Nuestra historia</a>
+    </div>
+    <div>
+      <span class="etiqueta">Ayuda</span>
+      <a href="#">Envíos y devoluciones</a>
+      <a href="#" data-whatsapp>Contacto</a>
+      <a href="index.html#faq">Preguntas frecuentes</a>
+    </div>
+    <div>
+      <span class="etiqueta">Síguenos</span>
+      <a href="#">Instagram</a>   <!-- # CAMBIA el # por el enlace a tu Instagram -->
+    </div>
+  </div>
+</footer>
+
+<script src="js/principal.js"></script>
+</body>
+</html>

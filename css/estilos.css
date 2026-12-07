@@ -1,0 +1,175 @@
+/* =====================================================================
+   SSPORA · HOJA DE ESTILOS (la usan index.html, piezas.html y ssporinos.html)
+   Cómo está organizada: cada bloque empieza con "# N." para encontrarlo
+   rápido (Ctrl+F "# 5." por ejemplo). Todo es fluido: se adapta al ancho
+   de la pantalla, no hay anchos fijos en píxeles para el contenido.
+   ===================================================================== */
+
+/* # 1. COLORES Y MEDIDAS  (cambia aquí y se actualiza en todo el sitio) */
+:root {
+  --fucsia: #FF2D8A;      /* fucsia brillante: decoración, franjas */
+  --fucsia-os: #D6006A;   /* fucsia oscuro: botones y pie (el blanco se lee bien encima) */
+  --verde: #00C060;
+  --cian: #3CCBFF;
+  --limon: #E4F51A;
+  --marino: #0B3A66;      /* texto y contornos */
+  --rosa: #FFB3D6;
+  --margen: clamp(16px, 4vw, 72px);        /* margen lateral: crece con la pantalla */
+  --espacio: clamp(40px, 7vw, 88px);       /* espacio arriba/abajo de cada sección */
+  --borde: 3px solid var(--marino);
+  --sombra: 6px 6px 0 var(--marino);
+}
+
+/* # 2. BASE */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 400 clamp(15px, .5vw + 13px, 18px)/1.5 'Nunito', Arial, sans-serif; color: var(--marino); background: #fff; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--marino); outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-weight: 400; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(34px, 5.2vw, 64px); }
+h2 { font-size: clamp(26px, 3.4vw, 42px); }
+h3 { font-size: clamp(17px, 1.6vw, 22px); }
+p { margin: 0; }
+.etiqueta { display: block; font: italic 600 clamp(14px, 1.2vw, 17px)/1.3 'Barlow Condensed', Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+
+/* # 3. ESTRUCTURA: contenedor, secciones, filas y rejillas */
+.contenedor { width: 100%; padding-inline: var(--margen); }            /* margen lateral fluido */
+.seccion { position: relative; overflow: hidden; padding-block: var(--espacio); border-top: var(--borde); }
+.seccion--sin-borde { border-top: 0; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.fila--entre { justify-content: space-between; }
+.rejilla { display: grid; gap: clamp(16px, 2.5vw, 32px); }
+.apila { display: grid; gap: 14px; }                                    /* elementos uno debajo del otro */
+
+/* Fondos de sección */
+.fondo-rayas { background: repeating-linear-gradient(135deg, #FF2D8A, #FF2D8A 22px, #FF1472 22px, #FF1472 44px); }
+.fondo-verde { background: var(--verde); }
+.fondo-cian { background: var(--cian); }
+.fondo-cian-puntos { background: var(--cian) radial-gradient(#7FE0FF 6px, transparent 7px) 0 0 / 36px 36px; }
+.fondo-puntos-fucsia { background: var(--fucsia-os) radial-gradient(var(--fucsia) 3px, transparent 3.5px) 0 0 / 24px 24px; color: #fff; }
+.fondo-papel { background: #E3F7FF linear-gradient(#8EDCF8 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, #8EDCF8 1px, transparent 1px) 0 0 / 22px 22px; }
+.fondo-confeti { background-color: var(--limon); background-image: url(../img/confeti-a.svg), url(../img/confeti-b.svg); background-size: 240px 240px, 340px 340px; background-position: 0 0, 120px 90px; }
+.fondo-fucsia { background: var(--fucsia-os); }
+
+/* # 4. BARRA DE ANUNCIO Y ENCABEZADO (menú) */
+.barra-anuncio { background: var(--marino); color: var(--limon); text-align: center; padding: 9px var(--margen); font-weight: 700; font-size: clamp(12px, 1vw, 14px); }
+.encabezado { position: relative; z-index: 10; background: #fff; border-bottom: var(--borde); }
+.encabezado__interior { display: flex; align-items: center; gap: clamp(10px, 2.5vw, 28px); padding-block: 8px; }
+.logo { width: clamp(64px, 8vw, 92px); aspect-ratio: 1; overflow: hidden; flex: none; }
+.logo img { width: 144%; max-width: none; margin: -28.5% 0 0 -23.8%; }   /* recorta el espacio vacío del logo */
+.menu { display: flex; flex: 1; gap: clamp(16px, 2.6vw, 40px); font-weight: 800; font-size: clamp(15px, 1.3vw, 18px); }
+.menu a { display: flex; align-items: center; min-height: 44px; }
+.menu a[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--fucsia-os); }
+.icono { width: 46px; height: 46px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; background: #fff; border: var(--borde); border-radius: 50%; cursor: pointer; color: var(--marino); }
+.boton-menu { display: none; }
+@media (max-width: 900px) {                       /* celular y tablet: menú de hamburguesa */
+  .boton-menu { display: flex; order: -1; }
+  .logo { margin-inline: auto; }
+  .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: #fff; padding: 8px var(--margen) 16px; border-bottom: var(--borde); }
+  .menu-abierto .menu { display: flex; }
+}
+
+/* # 5. BOTONES, CHIPS, TARJETAS Y PIEZAS DECORATIVAS */
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 clamp(18px, 2.4vw, 30px); background: var(--fucsia-os); color: #fff; font: 800 1em/1.1 'Nunito', Arial, sans-serif; text-align: center; border: var(--borde); border-radius: 26px; box-shadow: 4px 4px 0 var(--marino); cursor: pointer; }
+.boton:hover { text-decoration: none; box-shadow: 2px 2px 0 var(--marino); }
+.boton--verde { background: var(--verde); color: var(--marino); }
+.boton--limon { background: var(--limon); color: var(--marino); }
+.boton--grande { min-height: 68px; font-size: clamp(18px, 2vw, 24px); }
+.boton--ancho { display: flex; width: 100%; }
+.chip { min-height: 44px; padding: 0 22px; display: inline-flex; align-items: center; background: #fff; color: var(--marino); font: 800 1em 'Nunito', Arial, sans-serif; border: var(--borde); border-radius: 24px; cursor: pointer; }
+.chip:hover { text-decoration: none; background: var(--limon); }
+.chip[aria-pressed="true"], .chip--activo { background: var(--verde); }
+.avatar { width: clamp(56px, 8vw, 92px); aspect-ratio: 1; flex: none; border-radius: 50%; background: #fff; font-size: 11px; }
+.avatar + .avatar { margin-left: -14px; }
+.texto-blanco { color: #fff; }
+.pastilla { display: inline-block; padding: 2px 12px; background: #CFF5DD; color: var(--marino); font-weight: 800; font-size: 13px; border: 2px solid var(--marino); border-radius: 14px; }
+
+.tarjeta { background: #fff; border: var(--borde); border-radius: 18px; box-shadow: var(--sombra); overflow: hidden; }
+.tarjeta--a { transform: rotate(-1.2deg); }
+.tarjeta--b { transform: rotate(1deg); }
+.dividida { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 3px; background: var(--marino); }
+.dividida > * { background: #fff; }                 /* el hueco de 3px dibuja la línea divisoria */
+
+.ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font-weight: 700; font-size: 13px; background: repeating-linear-gradient(135deg, #fff, #fff 10px, #FFE8F2 10px, #FFE8F2 20px); border: var(--borde); border-radius: 16px; }
+.ph--plano { border: 0; border-radius: 0; }
+.foto { width: 100%; height: 100%; object-fit: cover; }        /* para fotos reales */
+.foto-caja { position: relative; aspect-ratio: 1; overflow: hidden; }
+.foto-caja > .ph, .foto-caja > img { width: 100%; height: 100%; }
+
+.estrella { position: absolute; background: var(--verde); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.estrella--rosa { background: var(--fucsia); }
+.estrella--limon { background: var(--limon); }
+.rayo { position: absolute; background: var(--cian); clip-path: polygon(55% 0, 0 58%, 38% 58%, 22% 100%, 100% 38%, 60% 38%, 80% 0); }
+.sello { display: flex; align-items: center; justify-content: center; text-align: center; width: clamp(88px, 9vw, 116px); aspect-ratio: 1; background: var(--limon); font: 400 clamp(14px, 1.4vw, 19px)/1.05 'Bagel Fat One', 'Arial Black', sans-serif; transform: rotate(-8deg);
+  clip-path: polygon(50.0% 0.0%, 62.7% 11.0%, 79.4% 9.5%, 83.2% 25.9%, 97.6% 34.5%, 91.0% 50.0%, 97.6% 65.5%, 83.2% 74.1%, 79.4% 90.5%, 62.7% 89.0%, 50.0% 100.0%, 37.3% 89.0%, 20.6% 90.5%, 16.8% 74.1%, 2.4% 65.5%, 9.0% 50.0%, 2.4% 34.5%, 16.8% 25.9%, 20.6% 9.5%, 37.3% 11.0%); }
+.festones { height: 16px; background-image: radial-gradient(circle at 50% 0, var(--c) 14px, transparent 15px); background-size: 30px 16px; background-repeat: repeat-x; }
+.tablero { height: 28px; border-block: var(--borde); background: repeating-conic-gradient(var(--marino) 0 25%, #fff 0 50%) 0 0 / 28px 28px; }
+
+/* # 6. PORTADA (inicio) y ENCABEZADOS DE PÁGINA */
+.portada { padding-block: clamp(28px, 5vw, 64px); }
+.portada__texto { padding: clamp(22px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.portada__texto p { font-size: clamp(16px, 1.4vw, 19px); }
+.portada__foto { min-height: clamp(220px, 34vw, 440px); }
+.cinta { background: var(--marino); color: #fff; padding: 10px var(--margen) 18px; }
+.cinta__interior { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; font: italic 600 clamp(14px, 1.6vw, 20px) 'Barlow Condensed', Arial, sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+.cinta .estrella { position: static; width: 24px; height: 24px; }
+
+/* # 7. PIEZAS (tarjetas de producto y catálogo) */
+.rejilla-piezas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.pieza__datos { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--rosa); border-top: var(--borde); }
+.pieza__precio { font-size: 1.2em; font-weight: 800; }
+.pieza__estado { position: absolute; left: 10px; top: 10px; }
+.aviso { display: flex; align-items: center; gap: 16px; padding: 18px clamp(16px, 3vw, 28px); font-weight: 700; box-shadow: 4px 4px 0 var(--marino); }
+.aviso .estrella { position: static; flex: none; width: 28px; height: 28px; }
+@media (max-width: 600px) {                       /* en celular: dos piezas por fila */
+  .rejilla-piezas { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pieza__datos { padding: 10px 12px; font-size: 14px; }
+}
+
+/* # 8. HISTORIA, FICHAS (creador y Ssporinos) */
+.ficha__cabecera { padding: 12px 22px; border-bottom: var(--borde); background: repeating-linear-gradient(135deg, #D6006A, #D6006A 18px, #C20060 18px, #C20060 36px); }
+.ficha__cabecera h3 { color: #fff; font-size: clamp(20px, 2vw, 26px); }
+.ficha__cuerpo { display: flex; flex-wrap: wrap; gap: clamp(14px, 2vw, 22px); padding: clamp(14px, 2vw, 22px); }
+.ficha__foto { position: relative; flex: 0 1 190px; min-width: 150px; min-height: 230px; }
+.ficha__foto > .ph { height: 100%; }
+.ficha__campos { flex: 1 1 230px; display: grid; gap: 12px; align-content: start; }
+.campo__nombre { display: inline-block; padding: 2px 12px; background: var(--limon); border: var(--borde); border-bottom: 0; border-radius: 10px 10px 0 0; font: italic 600 15px/1.4 'Barlow Condensed', Arial, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+.campo__valor { min-height: 40px; padding: 8px 12px; font-weight: 700; border: var(--borde); border-radius: 0 10px 10px 10px; }
+.rasgo { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 12px; background: #fff; font-weight: 800; border: var(--borde); border-radius: 12px; }
+.rasgo::after { content: '\2713'; flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--verde); border: 2px solid var(--marino); border-radius: 50%; font-weight: 800; line-height: 1; }
+.cinta-aviso { position: absolute; left: -6px; right: -6px; bottom: 18px; padding: 4px 10px; background: var(--limon); font-weight: 800; font-size: 14px; text-align: center; border: var(--borde); transform: rotate(-4deg); }
+.historia__tarjeta { max-width: 560px; }
+
+/* # 9. PREGUNTAS FRECUENTES (se abren y cierran sin JavaScript) */
+.rejilla-faq { grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); align-items: start; }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 16px 22px; cursor: pointer; list-style: none; font: 400 clamp(16px, 1.5vw, 20px)/1.2 'Bagel Fat One', 'Arial Black', sans-serif; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--limon); border: var(--borde); border-radius: 50%; font: 800 22px/1 'Nunito', Arial, sans-serif; }
+.faq[open] summary::after { content: '\2013'; background: #FF8CC0; }
+.faq p { padding: 0 22px 20px; }
+
+/* # 10. LLAMADO A LA ACCIÓN Y EVENTOS */
+.cta__tarjeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; max-width: 920px; margin-inline: auto; padding: clamp(22px, 3.5vw, 40px) clamp(20px, 4vw, 44px); box-shadow: 8px 8px 0 var(--marino); transform: rotate(-1deg); }
+.cta__tarjeta > div { flex: 1 1 280px; }
+.cta__tarjeta .boton { flex: 0 1 360px; }
+.evento__datos { padding: clamp(22px, 3.5vw, 40px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; }
+.evento__foto { min-height: 260px; }
+
+/* # 11. DIBUJOS DE FONDO (planetas y fauna marina) */
+.dibujo { position: absolute; pointer-events: none; }
+.dibujo--planetas { right: var(--margen); top: 14px; width: clamp(130px, 22vw, 300px); }
+.dibujo--fauna { right: calc(var(--margen) + clamp(40px, 10vw, 150px)); bottom: 0; width: clamp(110px, 16vw, 210px); }
+@media (max-width: 600px) { .dibujo--fauna { right: auto; left: 14px; } }
+
+/* # 12. PIE DE PÁGINA */
+.pie { background: var(--fucsia-os); color: #fff; border-top: var(--borde); padding-block: clamp(32px, 4vw, 48px); }
+.pie__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px; }
+.pie .logo { width: 120px; }
+.pie a { display: block; line-height: 2.3; font-weight: 600; }
+.pie .etiqueta { color: var(--limon); }
+
+/* # 13. RESPETAR "REDUCIR MOVIMIENTO" (accesibilidad) */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sspora craft shop · Inicio</title>
+  <!-- Tipografías: Bagel Fat One (títulos), Nunito (texto), Barlow Condensed (etiquetas) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Barlow+Condensed:ital,wght@1,600&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<!-- # BARRA DE ANUNCIO: el mensaje de arriba de todo -->
+<div class="barra-anuncio">ESTRENAMOS NUEVA IMAGEN - ¡Haz tu pedido vía WhatsApp!</div>
+
+<!-- # ENCABEZADO Y MENÚ (en celular el menú se abre con el botón de hamburguesa) -->
+<header class="encabezado">
+  <div class="contenedor encabezado__interior">
+    <a class="logo" href="index.html" aria-label="Ir al inicio"><img src="img/logo.png" alt="Logo de Sspora craft shop"></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="ssporinos.html">Ssporinos</a>
+      <a href="piezas.html">Piezas disponibles</a>
+      <a href="index.html#historia">Nuestra historia</a>
+      <a href="#" data-whatsapp>WhatsApp</a>
+    </nav>
+    <button class="icono" type="button" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="icono" type="button" aria-label="Carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 7h14l-1 13H6zM9 7a3 3 0 016 0"/></svg></button>
+    <button class="icono boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<!-- # 1. PORTADA: franjas fucsia + tarjeta dividida en texto y foto -->
+<section class="seccion seccion--sin-borde portada fondo-rayas">
+  <span class="rayo" style="left:clamp(6px,2vw,24px);bottom:12px;width:clamp(26px,2.6vw,40px);aspect-ratio:2/3;z-index:1" aria-hidden="true"></span>
+  <div class="contenedor">
+    <div class="tarjeta dividida" style="box-shadow:8px 8px 0 var(--marino)">
+      <div class="portada__texto">
+        <span class="etiqueta">¡ESTRENAMOS NUEVA IMAGEN!</span>
+        <h1>¡Lxs marcianxs llegaron ya! 👾</h1>
+        <p>Conoce nuestra nueva imagen y a los Ssporinos, los nuevos personajes del mundo de Sspora.</p>
+        <div class="fila">
+          <a class="boton" href="ssporinos.html">¡Quiero ver a los Ssporinos!</a>
+          <a class="boton boton--verde" href="piezas.html">Piezas disponibles</a>
+        </div>
+      </div>
+      <!-- # CAMBIA LA FOTO: reemplaza el <div class="ph"> por <img class="foto" src="img/tu-foto.jpg" alt="descripción"> -->
+      <div class="ph ph--plano portada__foto">[FOTO PRINCIPAL]</div>
+    </div>
+  </div>
+</section>
+<div class="festones" style="--c:#FF2D8A;background-color:var(--marino)" aria-hidden="true"></div>
+
+<!-- # 2. CINTA DE PRODUCTOS (franja azul marino) -->
+<div class="cinta">
+  <div class="cinta__interior">
+    <span>Hecho a mano</span><span class="estrella" aria-hidden="true"></span><span>Collares</span><span class="estrella estrella--rosa" aria-hidden="true"></span><span>ENCENDEDORES</span><span class="estrella" aria-hidden="true"></span><span>Llaveros</span><span class="estrella estrella--rosa" aria-hidden="true"></span><span>Sets</span>
+  </div>
+</div>
+
+<!-- # 3. EXPLORA TU NICHO (fondo verde con dibujos de planetas y fauna marina)
+        Cada chip abre el catálogo ya filtrado: piezas.html?nicho=NOMBRE
+        NOTA: si cambias la dirección de la página del catálogo, cambia "piezas.html" en estos enlaces. -->
+<section class="seccion seccion--sin-borde fondo-verde" id="nicho">
+  <img class="dibujo dibujo--planetas" src="img/dibujo-planetas.svg" alt="" aria-hidden="true">
+  <img class="dibujo dibujo--fauna" src="img/dibujo-fauna.svg" alt="" aria-hidden="true">
+  <div class="contenedor apila" style="gap:20px;padding-block:clamp(0px,1vw,12px)">
+    <h2>Explora tu nicho</h2>
+    <div class="fila" style="gap:12px">
+      <a class="chip" href="piezas.html?nicho=caricaturas">Caricaturas</a>
+      <a class="chip" href="piezas.html?nicho=videojuegos">Videojuegos</a>
+      <a class="chip" href="piezas.html?nicho=memes">Memes</a>
+      <a class="chip" href="piezas.html?nicho=cultura-pop">Cultura Pop</a>
+      <a class="chip" href="piezas.html?nicho=originales">Originales</a>
+    </div>
+  </div>
+</section>
+<div class="festones" style="--c:#00C060" aria-hidden="true"></div>
+
+<!-- # 4. LOS + PEDIDOS (4 piezas destacadas; cada una lleva al catálogo) -->
+<section class="seccion seccion--sin-borde">
+  <div class="contenedor">
+    <div class="fila fila--entre" style="margin-bottom:28px">
+      <h2>Los + pedidooooos ദ്ദി◝ ⩊ ◜.ᐟ</h2>
+      <div class="fila" style="gap:10px"><span class="chip chip--activo">Más vendidos</span><span class="chip">Novedades</span></div>
+    </div>
+    <div class="rejilla rejilla-piezas">
+      <a class="tarjeta tarjeta--a" href="piezas.html">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO PRODUCTO]</div></div>
+        <div class="pieza__datos"><h3>[NOMBRE DEL PRODUCTO]</h3><span class="pieza__precio">[PRECIO]</span></div>
+      </a>
+      <a class="tarjeta tarjeta--b" href="piezas.html">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO PRODUCTO]</div></div>
+        <div class="pieza__datos"><h3>[NOMBRE DEL PRODUCTO]</h3><span class="pieza__precio">[PRECIO]</span></div>
+      </a>
+      <a class="tarjeta tarjeta--a" href="piezas.html">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO PRODUCTO]</div></div>
+        <div class="pieza__datos"><h3>[NOMBRE DEL PRODUCTO]</h3><span class="pieza__precio">[PRECIO]</span></div>
+      </a>
+      <a class="tarjeta tarjeta--b" href="piezas.html">
+        <div class="foto-caja"><div class="ph ph--plano">[FOTO PRODUCTO]</div></div>
+        <div class="pieza__datos"><h3>[NOMBRE DEL PRODUCTO]</h3><span class="pieza__precio">[PRECIO]</span></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:40px"><a class="boton boton--verde" href="piezas.html">Ver todo</a></div>
+  </div>
+</section>
+
+<!-- # 5. PIEZAS PERSONALIZADAS (fondo fucsia con puntos) -->
+<section class="seccion fondo-puntos-fucsia">
+  <div class="contenedor fila" style="gap:clamp(24px,5vw,56px)">
+    <div style="flex:1 1 300px;position:relative">
+      <div class="tarjeta" style="transform:rotate(-1.5deg);height:clamp(220px,28vw,320px)"><div class="ph ph--plano" style="height:100%">[FOTO: llavero personalizado]</div></div>
+      <div class="sello" style="position:absolute;right:-10px;top:-30px" aria-hidden="true">de nicho como túuu</div>
+    </div>
+    <div class="apila" style="flex:1 1 300px;justify-items:start;gap:16px">
+      <span class="etiqueta" style="color:var(--limon)">TU IDEA HECHA REALIDAD</span>
+      <h2 class="texto-blanco">Piezas personalizadas ✮⋆˙</h2>
+      <p style="font-size:1.1em">¿Quieres una pieza personalizada? Mándanos tu idea y cotízala.</p>
+      <a class="boton boton--limon" href="#" data-whatsapp data-mensaje="¡Hola! Quiero cotizar una pieza personalizada.">Cotizar idea</a>
+    </div>
+  </div>
+</section>
+
+<!-- # 6. NUESTRA HISTORIA (texto + ficha "Sobre el creador") -->
+<section class="seccion seccion--sin-borde" id="historia">
+  <div class="contenedor fila" style="gap:clamp(24px,5vw,56px)">
+    <div class="apila" style="flex:1 1 300px;justify-items:start;gap:16px">
+      <span class="etiqueta">¿POR QUÉ LO HACEMOS?</span>
+      <h2>Nuestra historia 🪐</h2>
+      <p style="font-size:1.1em"><b>Sspora</b> nace como respuesta a un mundo lleno de contenido hecho con inteligencia artificial. Por eso creamos accesorios de forma artesanal: piezas únicas, hechas por manos reales, con mucho cariño y un toque caricaturesco que nos hace recordar en la nostalgia de los años 2000's.</p>
+    </div>
+    <div class="tarjeta fondo-papel historia__tarjeta" style="flex:1 1 300px;transform:rotate(1.2deg)">
+      <div class="ficha__cabecera"><h3>Sobre el creador:</h3></div>
+      <div class="ficha__cuerpo" style="flex-direction:column">
+        <div class="fila" style="flex-wrap:nowrap;gap:14px">
+          <img src="img/creador.png" alt="Foto del creador" width="110" height="110" style="width:clamp(84px,9vw,110px);aspect-ratio:1;flex:none;border-radius:50%;object-fit:cover;border:var(--borde);background:#fff">
+          <div class="tarjeta" style="padding:10px 16px;border-radius:18px;box-shadow:none;font:400 clamp(20px,2vw,26px) 'Bagel Fat One','Arial Black',sans-serif">Martín 𖦹</div>
+        </div>
+        <div class="tarjeta" style="padding:12px 16px;box-shadow:none;font-weight:700">"De Veracruz para el mundo, fan de la cultura pop, los memes de nicho y hacer manualidades en su tiempo libre."</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tablero" aria-hidden="true"></div>
+
+<!-- # 7. PREGUNTAS FRECUENTES (se abren y cierran con un clic; quita "open" para que empiecen cerradas) -->
+<section class="seccion seccion--sin-borde fondo-cian" id="faq">
+  <div class="contenedor">
+    <span class="etiqueta">Resolvemos tus dudas</span>
+    <h2 style="margin:4px 0 clamp(20px,3vw,36px)">Preguntas frecuentes</h2>
+    <div class="rejilla rejilla-faq">
+      <details class="tarjeta faq" open><summary>¿Cuánto tiempo tardará mi pieza?</summary><p>Cada pieza está hecha a mano y cuidamos los detalles, por eso considera entre 1 y 2 semanas de producción.</p></details>
+      <details class="tarjeta faq" open><summary>¿Con cuánto puedo apartar mi pieza?</summary><p>Puedes apartar tu pieza con el 50% del total.</p></details>
+      <details class="tarjeta faq" open><summary>¿Cómo funcionan los envíos?</summary><p>Hacemos envíos locales y a todo el país. Si estás en el puerto de Veracruz, podemos acordar un punto de encuentro para que tu envío sea gratis o te cueste menos.</p></details>
+      <details class="tarjeta faq" open><summary>¿Pueden hacer cualquier pieza?</summary><p>Depende de la complejidad del diseño y de si el material, que es arcilla, lo permite. Cuéntanos tu idea y te decimos qué se puede hacer.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- # LLAMADO A LA ACCIÓN (fondo de confeti) -->
+<section class="seccion fondo-confeti">
+  <span class="estrella estrella--rosa" style="left:clamp(8px,5vw,70px);top:24px;width:clamp(28px,3vw,44px);aspect-ratio:1" aria-hidden="true"></span>
+  <span class="estrella" style="right:clamp(8px,6vw,90px);bottom:24px;width:clamp(26px,2.6vw,36px);aspect-ratio:1" aria-hidden="true"></span>
+  <div class="contenedor">
+    <div class="tarjeta cta__tarjeta">
+      <div><h2>Haz tu pedido ⋆˚࿔</h2><p>Cuéntanos qué pieza quieres y pongamos manos a la obra</p></div>
+      <a class="boton boton--grande" href="#" data-whatsapp>Hacer mi pedido</a>
+    </div>
+  </div>
+</section>
+
+<!-- # 8. PRÓXIMOS EVENTOS (fondo verde; si solo hay un evento, se deja una tarjeta) -->
+<section class="seccion fondo-verde" id="eventos">
+  <span class="estrella estrella--rosa" style="right:clamp(8px,5vw,70px);top:26px;width:clamp(28px,3vw,44px);aspect-ratio:1" aria-hidden="true"></span>
+  <span class="estrella estrella--limon" style="left:clamp(8px,4vw,60px);bottom:24px;width:clamp(26px,2.6vw,36px);aspect-ratio:1" aria-hidden="true"></span>
+  <div class="contenedor">
+    <span class="etiqueta">No te lo pierdas</span>
+    <h2 style="margin:4px 0 clamp(20px,3vw,32px)">Próximos eventos</h2>
+    <div class="tarjeta dividida" style="box-shadow:8px 8px 0 var(--marino);transform:rotate(1deg)">
+      <div class="evento__datos">
+        <div class="sello" aria-hidden="true">12 de Diciembre</div>
+        <h3 style="font-size:clamp(22px,2.4vw,28px)">Taller de arcilla en Vin Gogh Café 🎄</h3>
+        <p style="font-weight:700">Ving Gogh Café, 12 y 19 de Diciembre</p>
+        <p>¡Ven y diviértete creando tu pieza de arcilla para regalar esta navidad!</p>
+        <a class="boton" href="#">Más información</a>
+      </div>
+      <div class="ph ph--plano evento__foto">[FOTO O CARTEL DEL EVENTO]</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- # PIE DE PÁGINA -->
+<footer class="pie">
+  <div class="contenedor pie__rejilla">
+    <div><a class="logo" href="index.html" aria-label="Ir al inicio"><img src="img/logo-blanco.png" alt="Logo de Sspora craft shop"></a></div>
+    <div>
+      <span class="etiqueta">Tienda</span>
+      <a href="ssporinos.html">Ssporinos</a>
+      <a href="piezas.html">Piezas disponibles</a>
+      <a href="index.html#historia">Nuestra historia</a>
+    </div>
+    <div>
+      <span class="etiqueta">Ayuda</span>
+      <a href="#">Envíos y devoluciones</a>
+      <a href="#" data-whatsapp>Contacto</a>
+      <a href="index.html#faq">Preguntas frecuentes</a>
+    </div>
+    <div>
+      <span class="etiqueta">Síguenos</span>
+      <a href="#">Instagram</a>   <!-- # CAMBIA el # por el enlace a tu Instagram -->
+    </div>
+  </div>
+</footer>
+
+<script src="js/principal.js"></script>
+</body>
+</html>
